@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diário da Fenda do Biquíni | Blog do Bob Esponja</title>
+    <style>
+        /* ==========================================================================
+           Configurações Gerais e Fundo Oceânico (Fenda do Biquíni)
+           ========================================================================== */
+        body {
+            font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #083344;
+            /* Padrão vetorial das icônicas flores do céu da Fenda do Biquíni */
+            background-color: #38bdf8;
+            background-image: 
+                radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.25) 0%, transparent 45%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg opacity='0.32'%3E%3Cpath d='M55 25 C62 12 78 12 85 25 C98 18 110 32 98 44 C112 52 106 70 91 66 C94 82 76 88 68 74 C58 88 40 80 45 65 C30 68 25 50 40 43 C28 30 42 16 55 25 Z' fill='%23fef08a'/%3E%3Ccircle cx='69' cy='49' r='11' fill='%2338bdf8'/%3E%3Cpath d='M165 130 C170 120 182 120 187 130 C197 125 206 136 197 145 C208 151 203 165 191 162 C194 174 180 179 174 168 C166 179 152 173 156 161 C144 163 140 149 152 144 C143 134 154 123 165 130 Z' fill='%23f472b6'/%3E%3Ccircle cx='175' cy='149' r='8' fill='%2338bdf8'/%3E%3Cpath d='M45 160 C49 152 59 152 63 160 C71 156 78 164 71 171 C79 176 76 187 66 184 C68 194 57 198 52 189 C46 198 35 193 38 183 C29 185 26 174 35 170 C28 162 37 154 45 160 Z' fill='%23a78bfa'/%3E%3Ccircle cx='53' cy='174' r='6' fill='%2338bdf8'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: auto, 220px 220px;
+            background-attachment: fixed;
+            min-height: 100vh;
+            position: relative;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Modo Escuro: Fenda das Rochas (Rock Bottom) */
+        body.modo-escuro {
+            background-image: radial-gradient(circle at 50% 20%, #111c33 0%, #090d16 70%) !important;
+            background-color: #090d16 !important;
+            color: #e0f2fe;
+        }
+
+        body.modo-escuro .cabecalho-blog,
+        body.modo-escuro .post-blog,
+        body.modo-escuro .widget-blog {
+            background-color: #111827;
+            border-color: #06b6d4;
+            color: #e0f2fe;
+            box-shadow: 0 0 18px rgba(6, 182, 212, 0.35);
+        }
+
+        body.modo-escuro .header-post h2,
+        body.modo-escuro .widget-blog h3,
+        body.modo-escuro .titulo-blog {
+            color: #fde047;
+            text-shadow: 0 0 10px rgba(253, 224, 71, 0.35);
+        }
+
+        body.modo-escuro .subtitulo,
+        body.modo-escuro .meta-blog,
+        body.modo-escuro .legenda-imagem {
+            color: #7dd3fc;
+        }
+
+        body.modo-escuro .item-galeria,
+        body.modo-escuro .container-imagem-post {
+            background-color: #1f2937;
+            border-color: #374151;
+        }
+
+        body.modo-escuro .widget-blog a {
+            color: #38bdf8;
+        }
+
+        /* ==========================================================================
+           Animações Subaquáticas (Bolhas, Água-Viva e Gary)
+           ========================================================================== */
+        .bolha-flutuante {
+            position: fixed;
+            font-size: 26px;
+            pointer-events: none;
+            z-index: 999;
+            animation: subirBolha 6s ease-in-out infinite;
+        }
+
+        .bolha-1 {
+            bottom: 20px;
+            left: 25px;
+        }
+
+        .bolha-2 {
+            bottom: 80px;
+            right: 30px;
+            animation-delay: 2.5s;
+        }
+
+        .agua-viva-flutuante {
+            position: fixed;
+            top: 85px;
+            left: 35px;
+            font-size: 30px;
+            z-index: 999;
+            pointer-events: none;
+            animation: nadarAguaViva 3.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes subirBolha {
+            0% { transform: translateY(0) scale(0.9); opacity: 0.75; }
+            50% { transform: translateY(-45px) scale(1.15); opacity: 1; }
+            100% { transform: translateY(-90px) scale(0.9); opacity: 0.35; }
+        }
+
+        @keyframes nadarAguaViva {
+            0% { transform: translateY(0) rotate(-8deg); }
+            100% { transform: translateY(25px) rotate(8deg); }
+        }
+
+        @keyframes deslizarGary {
+            0%, 100% { transform: translateX(0) scaleX(1); }
+            50% { transform: translateX(4px) scaleX(1.04); }
+        }
+
+        /* ==========================================================================
+           Barra de Acessibilidade
+           ========================================================================== */
+        .menu-acessibilidade {
+            background-color: #0284c7;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid #facc15;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        .gif-acessibilidade {
+            height: 44px;
+            width: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: deslizarGary 2.2s ease-in-out infinite;
+        }
+
+        .menu-acessibilidade button {
+            padding: 9px 14px;
+            cursor: pointer;
+            border: 2px solid #854d0e;
+            border-radius: 10px;
+            background-color: #fde047;
+            color: #422006;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 0.92rem;
+            transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .menu-acessibilidade button:hover,
+        .menu-acessibilidade button:focus-visible {
+            background-color: #fef08a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            outline: 2px solid #ffffff;
+        }
+
+        /* ==========================================================================
+           Estrutura de Layout do Blog
+           ========================================================================== */
+        .container-principal {
+            max-width: 1100px;
+            width: 92%;
+            margin: 30px auto;
+        }
+
+        /* Cabeçalho do Blog */
+        .cabecalho-blog {
+            background-color: rgba(254, 249, 195, 0.95);
+            padding: 30px;
+            border-radius: 16px;
+            border: 4px solid #eab308;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+        }
+
+        .topo-layout {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 2px dashed #0284c7;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .espaco-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .espaco-logo .logo-blog {
+            height: 64px;
+            width: auto;
+        }
+
+        .meta-blog {
+            font-size: 0.85rem;
+            color: #0369a1;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .titulo-blog {
+            text-align: center;
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+            color: #0284c7;
+            text-shadow: 2px 2px 0px #fde047;
+            margin: 10px 0;
+        }
+
+        .titulo-blog span {
+            display: block;
+        }
+
+        .titulo-blog .parte-dois {
+            font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+            color: #ea580c;
+            text-shadow: none;
+            margin-top: 4px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            font-style: italic;
+            color: #713f12;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 0;
+        }
+
+        /* Grid do Blog (Colunas) */
+        .layout-blog {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        @media (max-width: 820px) {
+            .layout-blog {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Estilo dos Cards (Posts e Widgets) */
+        .post-blog {
+            background-color: rgba(255, 255, 255, 0.96);
+            padding: 35px;
+            border-radius: 16px;
+            border: 3px solid #38bdf8;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            font-size: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .post-blog {
+                padding: 20px;
+            }
+        }
+
+        .header-post h2 {
+            color: #0284c7;
+            font-size: 1.9rem;
+            margin-top: 0;
+            line-height: 1.25;
+        }
+
+        .autor {
+            color: #d97706;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* Gerenciamento de Espaços das Imagens / Ilustrações */
+        .container-imagem-post {
+            background-color: #f0f9ff;
+            border: 2px solid #7dd3fc;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .imagem-post {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .imagem-lateral {
+            float: right;
+            width: 44%;
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 640px) {
+            .imagem-lateral {
+                float: none;
+                width: 100%;
+                margin-left: 0;
+            }
+        }
+
+        .legenda-imagem {
+            display: block;
+            font-size: 0.85rem;
+            color: #0369a1;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* Seção da Galeria */
+        .galeria-post {
+            clear: both;
+            margin-top: 40px;
+            border-top: 2px dashed #7dd3fc;
+            padding-top: 20px;
+        }
+
+        .galeria-post h3 {
+            color: #ea580c;
+            margin-top: 0;
+        }
+
+        .grid-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .item-galeria {
+            background-color: #fefce8;
+            border: 2px solid #fde047;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .item-galeria:hover {
+            transform: translateY(-4px);
+        }
+
+        .imagem-galeria {
+            width: 100%;
+            height: 135px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: block;
+        }
+
+        /* Barra Lateral (Sidebar) */
+        .widget-blog {
+            background-color: rgba(254, 249, 195, 0.96);
+            padding: 20px;
+            border-radius: 16px;
+            border: 3px solid #facc15;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .widget-blog h3 {
+            color: #ea580c;
+            font-size: 1.25rem;
+            margin-top: 0;
+            border-bottom: 2px solid #facc15;
+            padding-bottom: 6px;
+        }
+
+        .widget-blog ul {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+
+        .widget-blog li {
+            margin-bottom: 10px;
+        }
+
+        .widget-blog a {
+            color: #0284c7;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            padding: 4px 0;
+        }
+
+        .widget-blog a:hover {
+            color: #ea580c;
+            text-decoration: underline;
+        }
+
+        /* Caixa de Detalhes Interativa dos Pontos da Fenda (Modal) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 51, 68, 0.72);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.ativo {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #fef9c3;
+            border: 4px solid #eab308;
+            border-radius: 18px;
+            max-width: 460px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+            color: #083344;
+            position: relative;
+            animation: aparecerModal 0.2s ease-out;
+        }
+
+        body.modo-escuro .modal-box {
+            background: #111827;
+            border-color: #06b6d4;
+            color: #e0f2fe;
+        }
+
+        @keyframes aparecerModal {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-box h4 {
+            margin: 0 0 10px 0;
+            font-size: 1.4rem;
+            color: #0284c7;
+        }
+
+        body.modo-escuro .modal-box h4 {
+            color: #fde047;
+        }
+
+        .btn-fechar-modal {
+            margin-top: 16px;
+            background: #0284c7;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-fechar-modal:hover {
+            background: #0369a1;
+        }
+
+        /* Transições e Rodapé */
+        #textoConteudo, #textoConteudo p, #textoConteudo h2, #textoConteudo h3 {
+            transition: font-size 0.2s ease-in-out;
+        }
+
+        .rodape {
+            text-align: center;
+            padding: 25px;
+            background-color: rgba(2, 132, 199, 0.92);
+            color: #fef08a;
+            font-weight: bold;
+            border-radius: 14px;
+            border: 3px solid #facc15;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Acessibilidade -->
+    <nav class="menu-acessibilidade" aria-label="Menu de Acessibilidade">
+        <!-- Ilustração animada do Gary (substitui gary.gif sem quebrar o link) -->
+        <div class="gif-acessibilidade" role="img" aria-label="Ilustração animada do Gary o Caracol">
+            <svg viewBox="0 0 100 85" width="50" height="42" xmlns="http://www.w3.org/2000/svg">
+                <!-- Corpo azul -->
+                <path d="M12 68 Q10 56 26 56 L78 56 Q90 56 88 68 Q85 75 72 75 L22 75 Q10 75 12 68 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+                <path d="M14 70 L86 70" stroke="#f472b6" stroke-width="4" stroke-linecap="round"/>
+                <!-- Concha rosa com espiral -->
+                <circle cx="44" cy="42" r="24" fill="#f9a8d4" stroke="#be185d" stroke-width="3"/>
+                <path d="M44 42 m-4 0 a4 4 0 1 0 8 0 a9 9 0 1 0 -18 0 a14 14 0 1 0 28 0" fill="none" stroke="#db2777" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="30" cy="30" r="3" fill="#a855f7"/>
+                <circle cx="56" cy="32" r="3.5" fill="#a855f7"/>
+                <!-- Olhos nas hastes -->
+                <line x1="72" y1="56" x2="68" y2="26" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                <line x1="80" y1="56" x2="84" y2="26" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="68" cy="22" r="8" fill="#fef08a" stroke="#0369a1" stroke-width="2.5"/>
+                <circle cx="68" cy="22" r="4" fill="#ef4444"/>
+                <circle cx="68" cy="22" r="1.8" fill="#000"/>
+                <circle cx="84" cy="22" r="8" fill="#fef08a" stroke="#0369a1" stroke-width="2.5"/>
+                <circle cx="84" cy="22" r="4" fill="#ef4444"/>
+                <circle cx="84" cy="22" r="1.8" fill="#000"/>
+            </svg>
+        </div>
+
+        <button id="btnModoEscuro" aria-label="Alternar entre dia na Fenda do Biquíni e Modo Fenda das Rochas">Modo Fenda das Rochas 🔦</button>
+        <button id="btnAumentarFonte" aria-label="Aumentar tamanho do texto">Aumentar Fonte +</button>
+        <button id="btnDiminuirFonte" aria-label="Diminuir tamanho do texto">Diminuir Fonte -</button>
+        <button id="btnLeituraVoz" aria-label="Ouvir o texto do artigo">Ouvir Texto 🔊</button>
+    </nav>
+
+    <!-- Elementos Decorativos Flutuantes -->
+    <div class="bolha-flutuante bolha-1" aria-hidden="true">🫧</div>
+    <div class="bolha-flutuante bolha-2" aria-hidden="true">🫧</div>
+    <div class="agua-viva-flutuante" aria-hidden="true">🪼</div>
+
+    <div class="container-principal">
+
+        <!-- Cabeçalho do Blog -->
+        <header class="cabecalho-blog">
+            <div class="topo-layout">
+                <div class="espaco-logo">
+                    <!-- Emblema SVG do Siri Cascudo -->
+                    <svg class="logo-blog" viewBox="0 0 180 70" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo do Siri Cascudo">
+                        <rect x="4" y="6" width="172" height="58" rx="14" fill="#0284c7" stroke="#854d0e" stroke-width="3"/>
+                        <!-- Hambúrguer de Siri -->
+                        <path d="M22 32 C22 18 54 18 54 32 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+                        <path d="M20 35 Q28 31 38 35 Q48 39 56 35" stroke="#22c55e" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <rect x="21" y="38" width="34" height="6" rx="3" fill="#7c2d12"/>
+                        <path d="M22 46 L54 46 C54 53 22 53 22 46 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+                        <!-- Texto do Emblema -->
+                        <text x="64" y="33" font-family="Comic Sans MS, sans-serif" font-weight="bold" font-size="14" fill="#fde047">SIRI CASCUDO</text>
+                        <text x="64" y="50" font-family="Trebuchet MS, sans-serif" font-weight="bold" font-size="10" fill="#e0f2fe">HAMBÚRGUER DE SIRI</text>
+                    </svg>
+                </div>
+                <div class="meta-blog">Est. 1999 | Jornal Oficial da Fenda do Biquíni</div>
+            </div>
+
+            <h1 class="titulo-blog">
+                <span class="parte-um">Crônicas do Abacaxi</span>
+                <span class="parte-dois">O Blog do Bob Esponja Calça Quadrada</span>
+            </h1>
+           
+            <p class="subtitulo">“Estou pronto! Estou pronto! Estou pronto para fazer o melhor Hambúrguer de Siri do oceano!”</p>
+        </header>
+
+        <div class="layout-blog">
+           
+            <!-- Conteúdo Principal -->
+            <main class="conteudo-principal">
+                <article id="textoConteudo" class="post-blog">
+                    <header class="header-post">
+                        <h2>O Segredo do Hambúrguer de Siri Perfeito e Caça às Águas-Vivas</h2>
+                        <p class="autor"><strong>Por:</strong> Bob Esponja Calça Quadrada | 🍍 Publicado na Hora do Almoço</p>
+                    </header>
+
+                    <!-- Ilustração Principal: Bob Esponja na Chapa -->
+                    <div class="container-imagem-post">
+                        <svg class="imagem-post" viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bob Esponja virando hambúrgueres na chapa do Siri Cascudo">
+                            <defs>
+                                <linearGradient id="cozinhaGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#bae6fd"/>
+                                    <stop offset="100%" stop-color="#7dd3fc"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="640" height="260" fill="url(#cozinhaGrad)"/>
+                            <!-- Azulejos da cozinha -->
+                            <line x1="0" y1="65" x2="640" y2="65" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2"/>
+                            <line x1="0" y1="130" x2="640" y2="130" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2"/>
+                            <!-- Chapa de fritar -->
+                            <rect x="40" y="185" width="340" height="75" rx="8" fill="#64748b" stroke="#334155" stroke-width="3"/>
+                            <rect x="55" y="172" width="310" height="16" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                            <!-- Hambúrgueres chiando na chapa -->
+                            <ellipse cx="120" cy="170" rx="34" ry="9" fill="#7c2d12"/>
+                            <ellipse cx="215" cy="170" rx="34" ry="9" fill="#7c2d12"/>
+                            <!-- Hambúrguer voando no ar -->
+                            <g transform="translate(290, 82) rotate(-14)">
+                                <path d="M-32 0 C-32 -18 32 -18 32 0 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+                                <path d="M-35 4 Q-18 -2 0 4 Q18 10 35 4" stroke="#22c55e" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                <rect x="-33" y="8" width="66" height="8" rx="4" fill="#7c2d12"/>
+                                <path d="M-32 18 L32 18 C32 27 -32 27 -32 18 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+                            </g>
+                            <!-- Bob Esponja -->
+                            <g transform="translate(420, 45)">
+                                <!-- Chapéu do Siri Cascudo -->
+                                <rect x="42" y="-16" width="44" height="22" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                                <path d="M34 6 L94 6" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Corpo amarelo -->
+                                <rect x="14" y="6" width="100" height="120" rx="12" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>
+                                <!-- Poros da esponja -->
+                                <circle cx="28" cy="24" r="5" fill="#eab308"/>
+                                <circle cx="98" cy="30" r="6" fill="#eab308"/>
+                                <circle cx="26" cy="96" r="5" fill="#eab308"/>
+                                <circle cx="96" cy="92" r="4" fill="#eab308"/>
+                                <!-- Olhos -->
+                                <circle cx="48" cy="50" r="16" fill="#ffffff" stroke="#083344" stroke-width="2.5"/>
+                                <circle cx="80" cy="50" r="16" fill="#ffffff" stroke="#083344" stroke-width="2.5"/>
+                                <circle cx="48" cy="50" r="7" fill="#0284c7"/>
+                                <circle cx="80" cy="50" r="7" fill="#0284c7"/>
+                                <circle cx="48" cy="50" r="3.5" fill="#000"/>
+                                <circle cx="80" cy="50" r="3.5" fill="#000"/>
+                                <!-- Bochechas e Sorriso -->
+                                <circle cx="32" cy="68" r="6" fill="#f87171" opacity="0.6"/>
+                                <circle cx="96" cy="68" r="6" fill="#f87171" opacity="0.6"/>
+                                <path d="M38 74 Q64 98 90 74" fill="none" stroke="#083344" stroke-width="3" stroke-linecap="round"/>
+                                <!-- Dentes -->
+                                <rect x="53" y="84" width="9" height="11" fill="#ffffff" stroke="#083344" stroke-width="2"/>
+                                <rect x="66" y="84" width="9" height="11" fill="#ffffff" stroke="#083344" stroke-width="2"/>
+                                <!-- Calça quadrada e gravata -->
+                                <rect x="14" y="126" width="100" height="22" fill="#ffffff" stroke="#ca8a04" stroke-width="2.5"/>
+                                <rect x="14" y="148" width="100" height="26" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2.5"/>
+                                <polygon points="64,126 57,144 64,154 71,144" fill="#ef4444"/>
+                                <!-- Braço segurando a espátula -->
+                                <path d="M14 105 L-55 85" stroke="#fde047" stroke-width="10" stroke-linecap="round"/>
+                                <line x1="-55" y1="85" x2="-115" y2="62" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                                <rect x="-142" y="45" width="32" height="22" rx="3" transform="rotate(-18 -125 56)" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                            </g>
+                        </svg>
+                        <span class="legenda-imagem">A espátula hidrodinâmica em ação na chapa do Siri Cascudo</span>
+                    </div>
+
+                    <p>A maioria dos peixes acha que trabalhar na cozinha é apenas fritar hambúrgueres. Para mim, cada Hambúrguer de Siri é uma obra de arte feita com amor, picles crocantes e a fórmula secreta que o Plankton nunca vai conseguir roubar!</p>
+ 
+                    <!-- Ilustração Lateral: Campos de Águas-Vivas -->
+                    <div class="container-imagem-post imagem-lateral">
+                        <svg class="imagem-post" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bob Esponja e Patrick caçando águas-vivas">
+                            <rect width="320" height="220" fill="#7dd3fc"/>
+                            <!-- Colinas subaquáticas -->
+                            <ellipse cx="90" cy="215" rx="130" ry="45" fill="#fde047"/>
+                            <ellipse cx="250" cy="215" rx="120" ry="55" fill="#facc15"/>
+                            <!-- Água-viva rosa -->
+                            <g transform="translate(80, 45)">
+                                <path d="M-24 10 C-24 -22 24 -22 24 10 Z" fill="#f472b6" stroke="#db2777" stroke-width="2.5"/>
+                                <circle cx="-8" cy="-4" r="4" fill="#be185d"/>
+                                <circle cx="10" cy="-2" r="3" fill="#be185d"/>
+                                <path d="M-14 10 Q-18 28 -12 42 M0 10 Q4 28 -2 44 M14 10 Q18 28 12 42" stroke="#db2777" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            </g>
+                            <!-- Rede de caça -->
+                            <line x1="210" y1="165" x2="135" y2="75" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                            <ellipse cx="122" cy="62" rx="26" ry="18" transform="rotate(-35 122 62)" fill="rgba(255,255,255,0.5)" stroke="#0284c7" stroke-width="3"/>
+                            <!-- Patrick Estrela -->
+                            <g transform="translate(225, 110)">
+                                <polygon points="0,-45 16,-10 50,-6 24,18 32,54 0,34 -32,54 -24,18 -50,-6 -16,-10" fill="#fb7185" stroke="#e11d48" stroke-width="2.5"/>
+                                <circle cx="-8" cy="-8" r="6" fill="#fff"/>
+                                <circle cx="8" cy="-8" r="6" fill="#fff"/>
+                                <circle cx="-8" cy="-8" r="2.5" fill="#000"/>
+                                <circle cx="8" cy="-8" r="2.5" fill="#000"/>
+                                <path d="M-10 6 Q0 18 10 6" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <!-- Bermuda verde com flores roxas -->
+                                <path d="M-24 22 L24 22 L30 46 L4 46 L0 36 L-4 46 L-30 46 Z" fill="#a3e635" stroke="#4d7c0f" stroke-width="2"/>
+                            </g>
+                        </svg>
+                        <span class="legenda-imagem">Tarde nos Campos de Águas-Vivas</span>
+                    </div>
+
+                    <p>Depois do expediente, nada supera uma aventura com o meu melhor amigo Patrick Estrela nos Campos de Águas-Vivas. Com nossas redes prontas e muita geleia de água-viva fresca, transformamos qualquer tarde comum no melhor dia de todos os tempos.</p>
+     
+                    <p>Mesmo quando o Lula Molusco reclama do barulho da minha risada ou das minhas bolhas de sabão, eu sei que no fundo ele adora morar na Rua da Concha. Afinal, com imaginação e otimismo, o fundo do mar é o lugar mais divertido do mundo!</p>
+
+                    <!-- Seção da Galeria -->
+                    <section class="galeria-post">
+                        <h3>Álbum de Aventuras Subaquáticas</h3>
+                        <div class="grid-galeria">
+                            <!-- Item 1: Casa de Abacaxi -->
+                            <div class="item-galeria">
+                                <svg class="imagem-galeria" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Casa de Abacaxi do Bob Esponja">
+                                    <rect width="240" height="140" fill="#38bdf8"/>
+                                    <rect x="0" y="115" width="240" height="25" fill="#fde047"/>
+                                    <!-- Folhas da coroa do abacaxi -->
+                                    <polygon points="120,6 105,40 135,40" fill="#16a34a"/>
+                                    <polygon points="92,16 102,42 118,38" fill="#22c55e"/>
+                                    <polygon points="148,16 138,42 122,38" fill="#22c55e"/>
+                                    <!-- Corpo do abacaxi -->
+                                    <ellipse cx="120" cy="80" rx="42" ry="46" fill="#f97316" stroke="#c2410c" stroke-width="2.5"/>
+                                    <path d="M90 55 L150 105 M150 55 L90 105 M82 80 L158 80" stroke="#ea580c" stroke-width="2"/>
+                                    <!-- Porta e Janelas -->
+                                    <path d="M108 124 L108 96 A12 12 0 0 1 132 96 L132 124 Z" fill="#94a3b8" stroke="#334155" stroke-width="2.5"/>
+                                    <circle cx="96" cy="68" r="9" fill="#bae6fd" stroke="#475569" stroke-width="3"/>
+                                    <circle cx="144" cy="84" r="9" fill="#bae6fd" stroke="#475569" stroke-width="3"/>
+                                </svg>
+                                <span class="legenda-imagem">Meu lar doce abacaxi</span>
+                            </div>
+
+                            <!-- Item 2: Patrick Estrela -->
+                            <div class="item-galeria">
+                                <svg class="imagem-galeria" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Patrick Estrela sorrindo">
+                                    <rect width="240" height="140" fill="#bae6fd"/>
+                                    <polygon points="120,10 142,52 190,58 154,90 165,134 120,112 75,134 86,90 50,58 98,52" fill="#fb7185" stroke="#e11d48" stroke-width="3"/>
+                                    <!-- Sobrancelhas grossas -->
+                                    <path d="M100 52 L114 48 M126 48 L140 52" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                                    <ellipse cx="109" cy="64" rx="8" ry="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                                    <ellipse cx="131" cy="64" rx="8" ry="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                                    <circle cx="109" cy="64" r="3" fill="#000"/>
+                                    <circle cx="131" cy="64" r="3" fill="#000"/>
+                                    <path d="M98 84 Q120 108 142 84 Z" fill="#be123c" stroke="#1e293b" stroke-width="2"/>
+                                </svg>
+                                <span class="legenda-imagem">Meu melhor amigo Patrick</span>
+                            </div>
+
+                            <!-- Item 3: Sandy Bochechas Karatê -->
+                            <div class="item-galeria">
+                                <svg class="imagem-galeria" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sandy Bochechas praticando karatê">
+                                    <rect width="240" height="140" fill="#a7f3d0"/>
+                                    <!-- Capacete de vidro da Sandy -->
+                                    <circle cx="120" cy="66" r="46" fill="rgba(255,255,255,0.55)" stroke="#0284c7" stroke-width="3"/>
+                                    <!-- Flor rosa no capacete -->
+                                    <circle cx="152" cy="30" r="10" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+                                    <circle cx="152" cy="30" r="4" fill="#fde047"/>
+                                    <!-- Rosto de esquilo -->
+                                    <ellipse cx="98" cy="36" rx="8" ry="12" fill="#b45309"/>
+                                    <ellipse cx="142" cy="36" rx="8" ry="12" fill="#b45309"/>
+                                    <circle cx="120" cy="68" r="28" fill="#d97706"/>
+                                    <ellipse cx="120" cy="76" rx="22" ry="16" fill="#fde68a"/>
+                                    <circle cx="110" cy="62" r="6" fill="#fff"/>
+                                    <circle cx="130" cy="62" r="6" fill="#fff"/>
+                                    <circle cx="110" cy="62" r="2.5" fill="#000"/>
+                                    <circle cx="130" cy="62" r="2.5" fill="#000"/>
+                                    <circle cx="120" cy="72" r="4" fill="#451a03"/>
+                                    <!-- Luva de karatê vermelha -->
+                                    <circle cx="62" cy="88" r="14" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>
+                                    <circle cx="178" cy="88" r="14" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>
+                                </svg>
+                                <span class="legenda-imagem">Treino de karatê com a Sandy</span>
+                            </div>
+                        </div>
+                    </section>
+                </article>
+            </main>
+
+            <!-- Barra Lateral (Sidebar) -->
+            <aside class="barra-lateral">
+                <div class="widget-blog">
+                    <h3>Sobre o Autor</h3>
+                    <p>Mestre-cuca do Siri Cascudo, caçador profissional de águas-vivas, soprador de bolhas e eterno aluno da Auto-Escola da Sra. Puff. Miau, Gary!</p>
+                </div>
+                <div class="widget-blog">
+                    <h3>Pontos da Fenda</h3>
+                    <ul>
+                        <li><a href="#siri-cascudo" data-ponto="siri">Cardápio do Siri Cascudo 🍔</a></li>
+                        <li><a href="#aguas-vivas" data-ponto="aguas">Campos de Águas-Vivas 🪼</a></li>
+                        <li><a href="#auto-escola" data-ponto="escola">Auto-Escola da Sra. Puff 🚤</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+        </div>
+
+        <!-- Rodapé -->
+        <footer class="rodape">
+            <p>&copy; 2026 - Desenvolvido no fundo do mar com foco em acessibilidade e código limpo.</p>
+        </footer>
+
+    </div>
+
+    <!-- Modal Informativo para os Pontos da Fenda -->
+    <div id="modalPonto" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+        <div class="modal-box">
+            <h4 id="modalTitulo">Ponto da Fenda do Biquíni</h4>
+            <p id="modalDescricao"></p>
+            <button id="btnFecharModal" class="btn-fechar-modal">Voltar ao Diário 🍍</button>
+        </div>
+    </div>
+
+    <script>
+        // Seleção dos elementos do HTML
+        const btnModoEscuro = document.getElementById('btnModoEscuro');
+        const btnAumentarFonte = document.getElementById('btnAumentarFonte');
+        const btnDiminuirFonte = document.getElementById('btnDiminuirFonte');
+        const btnLeituraVoz = document.getElementById('btnLeituraVoz');
+
+        const body = document.body;
+        const textoConteudo = document.getElementById('textoConteudo');
+
+        // --- 1. CONFIGURAÇÃO DO MODO FENDA DAS ROCHAS (NOTURNO) ---
+        btnModoEscuro.addEventListener('click', () => {
+            body.classList.toggle('modo-escuro');
+           
+            if (body.classList.contains('modo-escuro')) {
+                btnModoEscuro.textContent = 'Dia na Fenda do Biquíni ☀️';
+            } else {
+                btnModoEscuro.textContent = 'Modo Fenda das Rochas 🔦';
+            }
+        });
+
+        // --- 2. GERENCIADOR DE TAMANHO DE FONTE ---
+        let tamanhoFonteAtual = 18;
+
+        btnAumentarFonte.addEventListener('click', () => {
+            if (tamanhoFonteAtual < 28) {
+                tamanhoFonteAtual += 2;  
+                atualizarTamanhoFonte();
+            }
+        });
+
+        btnDiminuirFonte.addEventListener('click', () => {
+            if (tamanhoFonteAtual > 14) {
+                tamanhoFonteAtual -= 2;  
+                atualizarTamanhoFonte();
+            }
+        });
+
+        function atualizarTamanhoFonte() {
+            textoConteudo.style.fontSize = `${tamanhoFonteAtual}px`;
+           
+            const elementosInternos = textoConteudo.querySelectorAll('p, h2, h3, strong, span');
+            elementosInternos.forEach(elemento => {
+                if (elemento.tagName === 'H2') {
+                    elemento.style.fontSize = `${tamanhoFonteAtual + 6}px`;
+                } else if (elemento.tagName === 'H3') {
+                    elemento.style.fontSize = `${tamanhoFonteAtual + 3}px`;
+                } else if (elemento.classList.contains('legenda-imagem')) {
+                    elemento.style.fontSize = `${Math.max(13, tamanhoFonteAtual - 3)}px`;
+                } else {
+                    elemento.style.fontSize = `${tamanhoFonteAtual}px`;
+                }
+            });
+        }
+
+        // --- 3. SÍNTESE DE VOZ ---
+        let executandoLeitura = false;
+        let sinteseVoz;
+
+        btnLeituraVoz.addEventListener('click', () => {
+            try {
+                if (!('speechSynthesis' in window)) {
+                    mostrarModal('Aviso de Voz 🔊', 'Seu navegador não suporta a leitura de voz automática.');
+                    return;
+                }
+
+                if (executandoLeitura) {
+                    window.speechSynthesis.cancel();
+                    btnLeituraVoz.textContent = 'Ouvir Texto 🔊';
+                    executandoLeitura = false;
+                    return;
+                }
+
+                const textoParaLer = textoConteudo.innerText;
+
+                if (textoParaLer.trim() !== "") {
+                    window.speechSynthesis.cancel();
+                    sinteseVoz = new SpeechSynthesisUtterance(textoParaLer);
+                    sinteseVoz.lang = 'pt-BR';
+                    sinteseVoz.rate = 1.05; // Ritmo animado como o Bob Esponja
+                    sinteseVoz.pitch = 1.15; // Tom levemente mais agudo e alegre
+
+                    sinteseVoz.onend = () => {
+                        btnLeituraVoz.textContent = 'Ouvir Texto 🔊';
+                        executandoLeitura = false;
+                    };
+
+                    sinteseVoz.onerror = () => {
+                        btnLeituraVoz.textContent = 'Ouvir Texto 🔊';
+                        executandoLeitura = false;
+                    };
+
+                    window.speechSynthesis.speak(sinteseVoz);
+                    btnLeituraVoz.textContent = 'Parar Leitura ⏹️';
+                    executandoLeitura = true;
+                }
+            } catch (erro) {
+                console.error('Erro na leitura de voz:', erro);
+                btnLeituraVoz.textContent = 'Ouvir Texto 🔊';
+                executandoLeitura = false;
+            }
+        });
+
+        // --- 4. INTERATIVIDADE DOS LINKS DA BARRA LATERAL ---
+        const pontosInfo = {
+            siri: {
+                titulo: 'Cardápio do Siri Cascudo 🍔',
+                descricao: '• Hambúrguer de Siri Clássico: $1,25\n• Hambúrguer de Siri com Queijo: $1,50\n• Hambúrguer Duplo de Siri: $2,00\n• Batatas de Alga Marinha: $1,00\n• Refrigerante de Alga: $1,00\n(Atenção Plankton: a fórmula secreta continua trancada no cofre do Sr. Siriguejo!)'
+            },
+            aguas: {
+                titulo: 'Campos de Águas-Vivas 🪼',
+                descricao: 'O melhor lugar da Fenda do Biquíni para correr com redes de caça e coletar geleia doce de água-viva! Lembre-se de usar óculos de proteção e nunca irritar a Água-Viva Rei.'
+            },
+            escola: {
+                titulo: 'Auto-Escola da Sra. Puff 🚤',
+                descricao: 'Onde futuros motoristas aprendem a pilotar barcos-móveis com segurança! Recorde atual do Bob Esponja: 1.258.056 reprovações no exame prático (mas hoje vai ser o grande dia!).'
+            }
+        };
+
+        const modalPonto = document.getElementById('modalPonto');
+        const modalTitulo = document.getElementById('modalTitulo');
+        const modalDescricao = document.getElementById('modalDescricao');
+        const btnFecharModal = document.getElementById('btnFecharModal');
+
+        function mostrarModal(titulo, texto) {
+            modalTitulo.textContent = titulo;
+            modalDescricao.style.whiteSpace = 'pre-line';
+            modalDescricao.textContent = texto;
+            modalPonto.classList.add('ativo');
+            btnFecharModal.focus();
+        }
+
+        document.querySelectorAll('.widget-blog a[data-ponto]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const chave = link.getAttribute('data-ponto');
+                const info = pontosInfo[chave];
+                if (info) {
+                    mostrarModal(info.titulo, info.descricao);
+                }
+            });
+        });
+
+        btnFecharModal.addEventListener('click', () => {
+            modalPonto.classList.remove('ativo');
+        });
+
+        modalPonto.addEventListener('click', (e) => {
+            if (e.target === modalPonto) {
+                modalPonto.classList.remove('ativo');
+            }
+        });
+    </script>
+</body>
+</html>
